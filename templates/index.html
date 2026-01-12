@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>I.M.P. Terminal</title>
+    <style>
+        body {
+            /* Fundo Vermelho e Preto gerado por código (sem imagem externa) */
+            background: radial-gradient(circle, #4b0000 0%, #000000 100%);
+            background-attachment: fixed;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Moldura estilo "Inferno" */
+        .painel {
+            background-color: rgba(0, 0, 0, 0.8);
+            border: 4px solid #ff0000;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 50px #ff0000;
+            max-width: 450px;
+        }
+
+        h1 {
+            color: #ff0000;
+            font-size: 3em;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .botoes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button {
+            background-color: #220000;
+            color: #ff4444;
+            border: 2px solid #660000;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ff0000;
+            color: white;
+            box-shadow: 0 0 15px #ff0000;
+        }
+
+        #status {
+            margin-top: 20px;
+            color: #aaa;
+            font-style: italic;
+            border-top: 1px solid #333;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="painel">
+        <h1>I.M.P. LOG</h1>
+        <p>Acesso Restrito - Funcionários Apenas</p>
+
+        <div class="botoes-grid">
+            <button onclick="log('Blitzo', 'O chefe está ocupado gritando com o Moxxie.')">Blitzo</button>
+            <button onclick="log('Loona', 'Ela está mexendo no celular e ignorou você completamente.')">Loona</button>
+            <button onclick="log('Stolas', 'O Príncipe está esperando o Blitzy.')">Stolas</button>
+            <button onclick="log('Moxxie', 'Moxxie está limpando as armas.')">Moxxie</button>
+        </div>
+
+        <div id="status">Selecione um perfil...</div>
+    </div>
+
+    <script>
+        function log(nome, msg) {
+            document.getElementById('status').innerHTML = "<strong>" + nome + ":</strong> " + msg;
+        }
+    </script>
+
+</body>
+</html>
